@@ -1,0 +1,42 @@
+I will provide you with a research paper. Carefully analyse its methodology, including preprocessing, feature extraction, GLCM parameters, classifiers, dataset, and evaluation procedure. Then develop a complete Python pipeline that follows the paper as closely as possible and compares the paper's **standard GLCM method with my proposed DMVTD method**, keeping all other features, classifiers, preprocessing steps, and experimental conditions identical.
+
+**DMVTD (Directional Mean-Variance-Transition Deviation) Process:**
+
+1. Calculate GLCM features independently for four directions: 0°, 45°, 90°, and 135°.
+2. Let the four directional feature values be \(D_0,D_{45},D_{90},D_{135}\).
+3. Calculate the directional mean:
+
+   \[
+   M=\frac{1}{4}\sum_{i=1}^{4}D_i
+   \]
+
+4. Calculate the directional variance:
+
+   \[
+   V=\frac{1}{4}\sum_{i=1}^{4}(D_i-M)^2
+   \]
+
+5. Calculate the mean directional transition using cyclic absolute differences:
+
+   \[
+   T=\frac{1}{4}\sum_{i=1}^{4}|D_i-D_{(i+1)\bmod 4}|
+   \]
+
+6. Calculate the final DMVTD feature:
+
+   \[
+   \boxed{DMVTD=M^{1/3}\times V^{1/3}\times T^{1/3}}
+   \]
+
+   Use a small positive epsilon to avoid numerical issues when any value is zero. If a GLCM property can be negative (such as correlation), clearly explain and consistently apply a suitable non-negative transformation before calculating DMVTD.
+
+**Experimental comparison:**
+- Method 1: Conventional GLCM using the paper's specified directional aggregation.
+- Method 2: DMVTD, replacing the conventional GLCM features while keeping all other feature extraction methods identical.
+- Evaluate both methods using the paper's classifiers and experimental setup.
+- Report accuracy, precision, recall/sensitivity, specificity, F1-score, confusion matrix, and classification report wherever applicable.
+- Present a clear comparison table and explain which method performs better and why.
+
+Provide the complete, runnable Python code in one block and no saving or ploting any print accuraies in log. Clearly identify any assumptions where the paper does not specify implementation details. Do not claim exact reproduction if required details are missing. Do not invent paper parameters or results; calculate all results by running the implemented pipeline.
+
+if dataset is not mention use import brain mri from kagglehub directly traing and testing folders too. else if dataset mention use that particular dataset imported version directly from code
